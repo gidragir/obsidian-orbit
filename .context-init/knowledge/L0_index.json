@@ -1,0 +1,1838 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": 4,
+  "project": "obsidian-orbit",
+  "description": "Author: **gidragir**",
+  "updated_at": "2026-11-01",
+  "project_type": "TypeScript / JavaScript (Node/Bun/Deno)",
+  "entrypoints": [
+    "package.json",
+    "mise.toml"
+  ],
+  "commands": {
+    "build": "rtk pnpm run build",
+    "test": "rtk pnpm test",
+    "lint": "rtk pnpm run lint",
+    "fmt": "rtk pnpm run format",
+    "run": "rtk pnpm run dev",
+    "custom": {
+      "check": "rtk biome check . && turbo run typecheck test build",
+      "change": "rtk changeset",
+      "dev": "rtk tsx scripts/link-vault.ts && turbo run dev",
+      "test": "rtk vitest run",
+      "release": "rtk turbo run build && tsx scripts/deploy-downstream.ts",
+      "release:merge": "rtk tsx scripts/merge-release-pr.ts",
+      "ai:context": "rtk tsx scripts/generate-ai-context.ts",
+      "runner": "mise (task runner)",
+      "typecheck": "rtk turbo run typecheck",
+      "version:bump": "rtk changeset version && tsx scripts/sync-versions.ts && pnpm install --no-frozen-lockfile",
+      "build": "rtk turbo run build",
+      "lint": "rtk biome check --write .",
+      "format": "rtk biome format --write .",
+      "vault:link": "rtk tsx scripts/link-vault.ts",
+      "ai:context:all": "rtk tsx scripts/generate-ai-context.ts --all"
+    }
+  },
+  "subsystems": [
+    {
+      "id": "packages_adapters",
+      "name": "Adapters",
+      "summary": "Подсистема `packages/adapters` с ключевыми точками входа: packages/adapters/package.json, packages/adapters/src/index.ts",
+      "l1_path": "subsystems/packages_adapters.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "packages_adapters"
+      ],
+      "entrypoints": [
+        "packages/adapters/package.json",
+        "packages/adapters/src/index.ts"
+      ],
+      "key_files": [
+        "packages/adapters/package.json",
+        "packages/adapters/src/clipboard.ts",
+        "packages/adapters/src/command.ts",
+        "packages/adapters/src/debounced-file-sync.ts",
+        "packages/adapters/src/declarative-setting-tab.ts",
+        "packages/adapters/src/editor.ts",
+        "packages/adapters/src/index.ts",
+        "packages/adapters/src/notice.ts",
+        "packages/adapters/src/settings.ts",
+        "packages/adapters/src/vault.ts",
+        "packages/adapters/tsconfig.json"
+      ],
+      "files": [
+        {
+          "path": "packages/adapters/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "packages/adapters/src/clipboard.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/adapters/src/command.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/adapters/src/debounced-file-sync.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/adapters/src/declarative-setting-tab.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/adapters/src/editor.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/adapters/src/index.ts",
+          "is_entrypoint": true
+        },
+        {
+          "path": "packages/adapters/src/notice.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/adapters/src/settings.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/adapters/src/vault.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/adapters/tsconfig.json",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export class ClipboardAdapter implements IClipboardPort",
+        "export class ObsidianCommandAdapter implements ICommandPort",
+        "export interface DebouncedWorkspaceFileAdapterOptions",
+        "export class DebouncedWorkspaceFileAdapter"
+      ],
+      "test_command": "rtk pnpm --filter adapters test",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "packages_core",
+      "name": "Core",
+      "summary": "Подсистема `packages/core` с ключевыми точками входа: packages/core/package.json, packages/core/src/index.ts",
+      "l1_path": "subsystems/packages_core.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "packages_core"
+      ],
+      "entrypoints": [
+        "packages/core/package.json",
+        "packages/core/src/index.ts"
+      ],
+      "key_files": [
+        "packages/core/package.json",
+        "packages/core/src/array.test.ts",
+        "packages/core/src/index.ts",
+        "packages/core/src/markdown.test.ts",
+        "packages/core/src/markdown.ts",
+        "packages/core/src/path.test.ts",
+        "packages/core/src/path.ts",
+        "packages/core/src/settings.test.ts",
+        "packages/core/src/settings.ts",
+        "packages/core/src/tiling-geometry.ts",
+        "packages/core/src/tiling-navigation.test.ts",
+        "packages/core/src/tiling-splitter.test.ts",
+        "packages/core/src/tiling-splitter.ts",
+        "packages/core/src/tiling-tree.test.ts",
+        "packages/core/src/tiling-tree.ts"
+      ],
+      "files": [
+        {
+          "path": "packages/core/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "packages/core/src/array.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/core/src/index.ts",
+          "is_entrypoint": true
+        },
+        {
+          "path": "packages/core/src/markdown.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/core/src/markdown.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/core/src/path.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/core/src/path.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/core/src/settings.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/core/src/settings.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/core/src/tiling-geometry.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/core/src/tiling-navigation.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/core/src/tiling-splitter.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/core/src/tiling-splitter.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/core/src/tiling-tree.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/core/src/tiling-tree.ts",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export interface ParsedFrontmatter",
+        "export interface MarkdownBlock",
+        "export function parseFrontmatter(content: string): ParsedFrontmatter",
+        "export function extractFrontmatter(content: string): Record<string, string>",
+        "export function stripFrontmatter(content: string): string",
+        "export function extractCodeBlocks(content: string): ReadonlyArray<MarkdownBlock>",
+        "export function findMarkdownBlocks( content: string, blockType?: string ): ReadonlyArray<MarkdownBlock>"
+      ],
+      "test_command": "rtk pnpm --filter core test",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "packages_obsidian-utils",
+      "name": "Obsidian Utils",
+      "summary": "Подсистема `packages/obsidian-utils` с ключевыми точками входа: packages/obsidian-utils/package.json, packages/obsidian-utils/src/index.ts",
+      "l1_path": "subsystems/packages_obsidian-utils.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "packages_obsidian-utils"
+      ],
+      "entrypoints": [
+        "packages/obsidian-utils/package.json",
+        "packages/obsidian-utils/src/index.ts"
+      ],
+      "key_files": [
+        "packages/obsidian-utils/package.json",
+        "packages/obsidian-utils/src/index.test.ts",
+        "packages/obsidian-utils/src/index.ts",
+        "packages/obsidian-utils/tsconfig.json"
+      ],
+      "files": [
+        {
+          "path": "packages/obsidian-utils/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "packages/obsidian-utils/src/index.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/obsidian-utils/src/index.ts",
+          "is_entrypoint": true
+        },
+        {
+          "path": "packages/obsidian-utils/tsconfig.json",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export interface ParsedWikiLink",
+        "export function formatWikiLink(target: string, alias?: string): string",
+        "export function parseWikiLink(raw: string): ParsedWikiLink | null",
+        "export function sanitizeFileName(name: string): string",
+        "export function parseKeyValueFrontmatter(raw: string): Record<string, string>",
+        "export function formatCodeBlock( tag: string, content: string, fenceChar: '`' | '~' = '`', minFenceLength = 3 ): string"
+      ],
+      "test_command": "rtk pnpm --filter obsidian-utils test",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "packages_ports",
+      "name": "Ports",
+      "summary": "Подсистема `packages/ports` с ключевыми точками входа: packages/ports/package.json, packages/ports/src/index.ts",
+      "l1_path": "subsystems/packages_ports.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "packages_ports"
+      ],
+      "entrypoints": [
+        "packages/ports/package.json",
+        "packages/ports/src/index.ts"
+      ],
+      "key_files": [
+        "packages/ports/package.json",
+        "packages/ports/src/index.ts",
+        "packages/ports/tsconfig.json"
+      ],
+      "files": [
+        {
+          "path": "packages/ports/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "packages/ports/src/index.ts",
+          "is_entrypoint": true
+        },
+        {
+          "path": "packages/ports/tsconfig.json",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export interface IVaultPort",
+        "export interface ICommandPort",
+        "export interface ISettingsPort<T = unknown>",
+        "export interface INoticePort",
+        "export interface IClipboardPort"
+      ],
+      "test_command": "rtk pnpm --filter ports test",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "packages_tsconfig",
+      "name": "Tsconfig",
+      "summary": "Подсистема `packages/tsconfig` с ключевыми точками входа: packages/tsconfig/package.json",
+      "l1_path": "subsystems/packages_tsconfig.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "packages_tsconfig"
+      ],
+      "entrypoints": [
+        "packages/tsconfig/package.json"
+      ],
+      "key_files": [
+        "packages/tsconfig/package.json",
+        "packages/tsconfig/tsconfig.base.json",
+        "packages/tsconfig/tsconfig.library.json",
+        "packages/tsconfig/tsconfig.plugin.json"
+      ],
+      "files": [
+        {
+          "path": "packages/tsconfig/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "packages/tsconfig/tsconfig.base.json",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/tsconfig/tsconfig.library.json",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/tsconfig/tsconfig.plugin.json",
+          "is_entrypoint": false
+        }
+      ],
+      "test_command": "rtk pnpm --filter tsconfig test",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "packages_types",
+      "name": "Types",
+      "summary": "Подсистема `packages/types` с ключевыми точками входа: packages/types/package.json, packages/types/src/index.ts",
+      "l1_path": "subsystems/packages_types.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "packages_types"
+      ],
+      "entrypoints": [
+        "packages/types/package.json",
+        "packages/types/src/index.ts"
+      ],
+      "key_files": [
+        "packages/types/package.json",
+        "packages/types/src/index.ts",
+        "packages/types/tsconfig.json"
+      ],
+      "files": [
+        {
+          "path": "packages/types/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "packages/types/src/index.ts",
+          "is_entrypoint": true
+        },
+        {
+          "path": "packages/types/tsconfig.json",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export type Result<T, E = Error> = |",
+        "export function ok<T>(value: T): Result<T, never>",
+        "export function err<E = Error>(error: E): Result<never, E>",
+        "export function isOk<T, E>( result: Result<T, E> ): result is",
+        "export function isErr<T, E>( result: Result<T, E> ): result is",
+        "export interface IFileMeta",
+        "export interface HotkeyDefinition",
+        "export interface CommandDefinition",
+        "export interface NoticeOptions"
+      ],
+      "test_command": "rtk pnpm --filter types test",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "packages_ui",
+      "name": "Ui",
+      "summary": "Подсистема `packages/ui` с ключевыми точками входа: packages/ui/package.json, packages/ui/src/index.ts",
+      "l1_path": "subsystems/packages_ui.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "packages_ui"
+      ],
+      "entrypoints": [
+        "packages/ui/package.json",
+        "packages/ui/src/index.ts"
+      ],
+      "key_files": [
+        "packages/ui/package.json",
+        "packages/ui/src/dnd/dnd-controller.ts",
+        "packages/ui/src/dnd/drop-zone.ts",
+        "packages/ui/src/dnd/list-drop.test.ts",
+        "packages/ui/src/dnd/list-drop.ts",
+        "packages/ui/src/editor/code-editor.ts",
+        "packages/ui/src/editor/editor-keymaps.ts",
+        "packages/ui/src/editor/editor-theme.ts",
+        "packages/ui/src/editor/editor-toolbar.ts",
+        "packages/ui/src/editor/split-editor-modal.ts",
+        "packages/ui/src/editor/table-menu.ts",
+        "packages/ui/src/index.ts",
+        "packages/ui/src/preview/link-handler.ts",
+        "packages/ui/src/splitter/splitter-controller.ts",
+        "packages/ui/src/styles.css"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "packages/ui/src/dnd/dnd-controller.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/ui/src/dnd/drop-zone.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/ui/src/dnd/list-drop.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/ui/src/dnd/list-drop.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/ui/src/editor/code-editor.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/ui/src/editor/editor-keymaps.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/ui/src/editor/editor-theme.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/ui/src/editor/editor-toolbar.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/ui/src/editor/split-editor-modal.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/ui/src/editor/table-menu.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/ui/src/index.ts",
+          "is_entrypoint": true
+        },
+        {
+          "path": "packages/ui/src/preview/link-handler.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/ui/src/splitter/splitter-controller.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "packages/ui/src/styles.css",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export interface DndControllerOptions<TId extends string | number, TZone>",
+        "export class DndController<TId extends string | number, TZone>",
+        "export type DropZone2D = 'top' | 'bottom' | 'left' | 'right' | 'center' export interface DropZone2DThresholds",
+        "export function computeDropZone2D( rect: DOMRect |"
+      ],
+      "test_command": "rtk pnpm --filter ui test",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins",
+      "name": "Plugins",
+      "summary": "Подсистема `plugins` с ключевыми точками входа: plugins/html-renderer/package.json, plugins/html-renderer/src/main.ts, plugins/snippet-renderer/package.json, plugins/snippet-renderer/src/main.ts",
+      "l1_path": "subsystems/plugins.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins"
+      ],
+      "entrypoints": [
+        "plugins/html-renderer/package.json",
+        "plugins/html-renderer/src/main.ts",
+        "plugins/snippet-renderer/package.json",
+        "plugins/snippet-renderer/src/main.ts"
+      ],
+      "key_files": [
+        "plugins/html-renderer/README.md",
+        "plugins/html-renderer/package.json",
+        "plugins/html-renderer/src/main.ts",
+        "plugins/html-renderer/src/settings/settings-tab.ts",
+        "plugins/html-renderer/src/styles.css",
+        "plugins/html-renderer/src/ui/html-render-child.ts",
+        "plugins/html-renderer/src/utils/document-builder.test.ts",
+        "plugins/html-renderer/src/utils/document-builder.ts",
+        "plugins/snippet-renderer/README.md",
+        "plugins/snippet-renderer/package.json",
+        "plugins/snippet-renderer/src/main.ts",
+        "plugins/snippet-renderer/src/styles.css",
+        "plugins/snippet-renderer/src/ui/snippet-render-child.ts",
+        "plugins/snippet-renderer/src/utils/parser.test.ts",
+        "plugins/snippet-renderer/src/utils/parser.ts"
+      ],
+      "files": [
+        {
+          "path": "plugins/html-renderer/README.md",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/html-renderer/src/main.ts",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/html-renderer/src/settings/settings-tab.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/src/styles.css",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/src/ui/html-render-child.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/src/utils/document-builder.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/src/utils/document-builder.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/snippet-renderer/README.md",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/snippet-renderer/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/snippet-renderer/src/main.ts",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/snippet-renderer/src/styles.css",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/snippet-renderer/src/ui/snippet-render-child.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/snippet-renderer/src/utils/parser.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/snippet-renderer/src/utils/parser.ts",
+          "is_entrypoint": false
+        }
+      ],
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins_html-renderer",
+      "name": "Html Renderer",
+      "summary": "Подсистема `plugins/html-renderer` с ключевыми точками входа: plugins/html-renderer/package.json, plugins/html-renderer/src/main.ts",
+      "l1_path": "subsystems/plugins_html-renderer.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins_html-renderer"
+      ],
+      "entrypoints": [
+        "plugins/html-renderer/package.json",
+        "plugins/html-renderer/src/main.ts"
+      ],
+      "key_files": [
+        "plugins/html-renderer/CHANGELOG.md",
+        "plugins/html-renderer/README.md",
+        "plugins/html-renderer/package.json",
+        "plugins/html-renderer/src/main.ts",
+        "plugins/html-renderer/src/services/content-loader.ts",
+        "plugins/html-renderer/src/services/theme-service.ts",
+        "plugins/html-renderer/src/settings/settings-tab.ts",
+        "plugins/html-renderer/src/settings/settings.ts",
+        "plugins/html-renderer/src/styles.css",
+        "plugins/html-renderer/src/ui/html-render-child.ts",
+        "plugins/html-renderer/src/utils/document-builder.test.ts",
+        "plugins/html-renderer/src/utils/document-builder.ts",
+        "plugins/html-renderer/src/utils/sandbox.test.ts",
+        "plugins/html-renderer/src/utils/source-parser.test.ts",
+        "plugins/html-renderer/src/utils/source-parser.ts"
+      ],
+      "files": [
+        {
+          "path": "plugins/html-renderer/CHANGELOG.md",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/README.md",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/html-renderer/src/main.ts",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/html-renderer/src/services/content-loader.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/src/services/theme-service.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/src/settings/settings-tab.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/src/settings/settings.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/src/styles.css",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/src/ui/html-render-child.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/src/utils/document-builder.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/src/utils/document-builder.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/src/utils/sandbox.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/src/utils/source-parser.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/html-renderer/src/utils/source-parser.ts",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export class ContentLoader"
+      ],
+      "test_command": "rtk pnpm --filter html-renderer test",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins_snippet-renderer",
+      "name": "Snippet Renderer",
+      "summary": "Подсистема `plugins/snippet-renderer` с ключевыми точками входа: plugins/snippet-renderer/package.json, plugins/snippet-renderer/src/main.ts",
+      "l1_path": "subsystems/plugins_snippet-renderer.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins_snippet-renderer"
+      ],
+      "entrypoints": [
+        "plugins/snippet-renderer/package.json",
+        "plugins/snippet-renderer/src/main.ts"
+      ],
+      "key_files": [
+        "plugins/snippet-renderer/CHANGELOG.md",
+        "plugins/snippet-renderer/README.md",
+        "plugins/snippet-renderer/manifest.json",
+        "plugins/snippet-renderer/package.json",
+        "plugins/snippet-renderer/src/main.ts",
+        "plugins/snippet-renderer/src/styles.css",
+        "plugins/snippet-renderer/src/ui/snippet-render-child.ts",
+        "plugins/snippet-renderer/src/utils/fence.test.ts",
+        "plugins/snippet-renderer/src/utils/fence.ts",
+        "plugins/snippet-renderer/src/utils/parser.test.ts",
+        "plugins/snippet-renderer/src/utils/parser.ts",
+        "plugins/snippet-renderer/tsconfig.json",
+        "plugins/snippet-renderer/versions.json"
+      ],
+      "files": [
+        {
+          "path": "plugins/snippet-renderer/CHANGELOG.md",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/snippet-renderer/README.md",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/snippet-renderer/manifest.json",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/snippet-renderer/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/snippet-renderer/src/main.ts",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/snippet-renderer/src/styles.css",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/snippet-renderer/src/ui/snippet-render-child.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/snippet-renderer/src/utils/fence.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/snippet-renderer/src/utils/fence.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/snippet-renderer/src/utils/parser.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/snippet-renderer/src/utils/parser.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/snippet-renderer/tsconfig.json",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/snippet-renderer/versions.json",
+          "is_entrypoint": false
+        }
+      ],
+      "test_command": "rtk pnpm --filter snippet-renderer test",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins_tabs-renderer",
+      "name": "Plugins Tabs Renderer",
+      "summary": "Подсистема `plugins/tabs-renderer` с ключевыми точками входа: plugins/tabs-renderer/package.json, plugins/tabs-renderer/src/main.ts",
+      "l1_path": "subsystems/plugins_tabs-renderer.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins_tabs-renderer"
+      ],
+      "entrypoints": [
+        "plugins/tabs-renderer/package.json",
+        "plugins/tabs-renderer/src/main.ts"
+      ],
+      "key_files": [
+        "plugins/tabs-renderer/README.md",
+        "plugins/tabs-renderer/package.json",
+        "plugins/tabs-renderer/src/main.ts",
+        "plugins/tabs-renderer/src/services/editor-service.ts",
+        "plugins/tabs-renderer/src/settings/settings.ts",
+        "plugins/tabs-renderer/src/styles.css",
+        "plugins/tabs-renderer/src/ui/editor/keymaps.ts",
+        "plugins/tabs-renderer/src/ui/editor/tab-editor.ts",
+        "plugins/tabs-renderer/src/ui/editor/table-menu.ts",
+        "plugins/tabs-renderer/src/ui/editor/toolbar.ts",
+        "plugins/tabs-renderer/src/ui/settings/tabs-setting-tab.ts",
+        "plugins/tabs-renderer/src/ui/tabs-view.ts",
+        "plugins/tabs-renderer/src/utils/tabs-parser.test.ts",
+        "plugins/tabs-renderer/src/utils/tabs-parser.ts",
+        "plugins/tabs-renderer/src/utils/tabs-serializer.test.ts"
+      ],
+      "files": [
+        {
+          "path": "plugins/tabs-renderer/README.md",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/tabs-renderer/src/main.ts",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/tabs-renderer/src/services/editor-service.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/settings/settings.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/styles.css",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/ui/editor/keymaps.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/ui/editor/tab-editor.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/ui/editor/table-menu.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/ui/editor/toolbar.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/ui/settings/tabs-setting-tab.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/ui/tabs-view.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/utils/tabs-parser.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/utils/tabs-parser.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/utils/tabs-serializer.test.ts",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export class EditorService",
+        "export interface TabsSettings",
+        "export const DEFAULT_SETTINGS: TabsSettings ="
+      ],
+      "parent": "plugins",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins_tabs-renderer",
+      "name": "Tabs Renderer",
+      "summary": "Подсистема `plugins/tabs-renderer` с ключевыми точками входа: plugins/tabs-renderer/package.json, plugins/tabs-renderer/src/main.ts",
+      "l1_path": "subsystems/plugins_tabs-renderer.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins_tabs-renderer"
+      ],
+      "entrypoints": [
+        "plugins/tabs-renderer/package.json",
+        "plugins/tabs-renderer/src/main.ts"
+      ],
+      "key_files": [
+        "plugins/tabs-renderer/README.md",
+        "plugins/tabs-renderer/package.json",
+        "plugins/tabs-renderer/src/main.ts",
+        "plugins/tabs-renderer/src/services/editor-service.ts",
+        "plugins/tabs-renderer/src/settings/settings.ts",
+        "plugins/tabs-renderer/src/styles.css",
+        "plugins/tabs-renderer/src/ui/editor/keymaps.ts",
+        "plugins/tabs-renderer/src/ui/editor/tab-editor.ts",
+        "plugins/tabs-renderer/src/ui/editor/table-menu.ts",
+        "plugins/tabs-renderer/src/ui/editor/toolbar.ts",
+        "plugins/tabs-renderer/src/ui/settings/tabs-setting-tab.ts",
+        "plugins/tabs-renderer/src/ui/tabs-view.ts",
+        "plugins/tabs-renderer/src/utils/tabs-parser.test.ts",
+        "plugins/tabs-renderer/src/utils/tabs-parser.ts",
+        "plugins/tabs-renderer/src/utils/tabs-serializer.test.ts"
+      ],
+      "files": [
+        {
+          "path": "plugins/tabs-renderer/README.md",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/tabs-renderer/src/main.ts",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/tabs-renderer/src/services/editor-service.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/settings/settings.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/styles.css",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/ui/editor/keymaps.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/ui/editor/tab-editor.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/ui/editor/table-menu.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/ui/editor/toolbar.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/ui/settings/tabs-setting-tab.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/ui/tabs-view.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/utils/tabs-parser.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/utils/tabs-parser.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tabs-renderer/src/utils/tabs-serializer.test.ts",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export class EditorService",
+        "export interface TabsSettings",
+        "export const DEFAULT_SETTINGS: TabsSettings ="
+      ],
+      "test_command": "rtk pnpm --filter tabs-renderer test",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins_tiling-renderer",
+      "name": "Plugins Tiling Renderer",
+      "summary": "Подсистема `plugins/tiling-renderer` с ключевыми точками входа: plugins/tiling-renderer/package.json",
+      "l1_path": "subsystems/plugins_tiling-renderer.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins_tiling-renderer"
+      ],
+      "entrypoints": [
+        "plugins/tiling-renderer/package.json"
+      ],
+      "key_files": [
+        "plugins/tiling-renderer/CHANGELOG.md",
+        "plugins/tiling-renderer/README.md",
+        "plugins/tiling-renderer/manifest.json",
+        "plugins/tiling-renderer/package.json",
+        "plugins/tiling-renderer/tsconfig.json",
+        "plugins/tiling-renderer/versions.json"
+      ],
+      "files": [
+        {
+          "path": "plugins/tiling-renderer/CHANGELOG.md",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/README.md",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/manifest.json",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/tiling-renderer/tsconfig.json",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/versions.json",
+          "is_entrypoint": false
+        }
+      ],
+      "parent": "plugins",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins_tiling-renderer",
+      "name": "Tiling Renderer",
+      "summary": "Подсистема `plugins/tiling-renderer` с ключевыми точками входа: plugins/tiling-renderer/package.json, plugins/tiling-renderer/src/main.ts",
+      "l1_path": "subsystems/plugins_tiling-renderer.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins_tiling-renderer"
+      ],
+      "entrypoints": [
+        "plugins/tiling-renderer/package.json",
+        "plugins/tiling-renderer/src/main.ts"
+      ],
+      "key_files": [
+        "plugins/tiling-renderer/CHANGELOG.md",
+        "plugins/tiling-renderer/README.md",
+        "plugins/tiling-renderer/manifest.json",
+        "plugins/tiling-renderer/package.json",
+        "plugins/tiling-renderer/src/main.ts",
+        "plugins/tiling-renderer/src/services/tiling-sync-service.test.ts",
+        "plugins/tiling-renderer/src/services/tiling-sync-service.ts",
+        "plugins/tiling-renderer/src/settings/settings-tab.ts",
+        "plugins/tiling-renderer/src/settings/settings.test.ts",
+        "plugins/tiling-renderer/src/settings/settings.ts",
+        "plugins/tiling-renderer/src/styles.css",
+        "plugins/tiling-renderer/tsconfig.json",
+        "plugins/tiling-renderer/versions.json"
+      ],
+      "files": [
+        {
+          "path": "plugins/tiling-renderer/CHANGELOG.md",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/README.md",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/manifest.json",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/tiling-renderer/src/main.ts",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/tiling-renderer/src/services/tiling-sync-service.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/src/services/tiling-sync-service.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/src/settings/settings-tab.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/src/settings/settings.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/src/settings/settings.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/src/styles.css",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/tsconfig.json",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/versions.json",
+          "is_entrypoint": false
+        }
+      ],
+      "test_command": "rtk pnpm --filter tiling-renderer test",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins_tiling-renderer_src",
+      "name": "Plugins Tiling Renderer Src",
+      "summary": "Подсистема `plugins/tiling-renderer/src` с ключевыми точками входа: plugins/tiling-renderer/src/main.ts",
+      "l1_path": "subsystems/plugins_tiling-renderer_src.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins_tiling-renderer_src"
+      ],
+      "entrypoints": [
+        "plugins/tiling-renderer/src/main.ts"
+      ],
+      "key_files": [
+        "plugins/tiling-renderer/src/main.ts",
+        "plugins/tiling-renderer/src/services/tiling-sync-service.test.ts",
+        "plugins/tiling-renderer/src/services/tiling-sync-service.ts",
+        "plugins/tiling-renderer/src/settings/settings-tab.ts",
+        "plugins/tiling-renderer/src/settings/settings.test.ts",
+        "plugins/tiling-renderer/src/settings/settings.ts",
+        "plugins/tiling-renderer/src/styles.css",
+        "plugins/tiling-renderer/src/ui/panel-dnd-controller.ts",
+        "plugins/tiling-renderer/src/ui/tiling-panel-renderer.ts",
+        "plugins/tiling-renderer/src/ui/tiling-view.ts"
+      ],
+      "files": [
+        {
+          "path": "plugins/tiling-renderer/src/main.ts",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/tiling-renderer/src/services/tiling-sync-service.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/src/services/tiling-sync-service.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/src/settings/settings-tab.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/src/settings/settings.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/src/settings/settings.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/src/styles.css",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/src/ui/panel-dnd-controller.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/src/ui/tiling-panel-renderer.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/src/ui/tiling-view.ts",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export class TilingSyncService",
+        "export class TilingSettingTab extends DeclarativePluginSettingTab<TilingSettings>"
+      ],
+      "parent": "plugins_tiling-renderer",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins_tiling-renderer_ui",
+      "name": "Tiling Renderer Ui",
+      "summary": "Модуль и компоненты директории `plugins/tiling-renderer/src/ui` (3 файлов)",
+      "l1_path": "subsystems/plugins_tiling-renderer_ui.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins_tiling-renderer_ui"
+      ],
+      "key_files": [
+        "plugins/tiling-renderer/src/ui/panel-dnd-controller.ts",
+        "plugins/tiling-renderer/src/ui/tiling-panel-renderer.ts",
+        "plugins/tiling-renderer/src/ui/tiling-view.ts"
+      ],
+      "files": [
+        {
+          "path": "plugins/tiling-renderer/src/ui/panel-dnd-controller.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/src/ui/tiling-panel-renderer.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/tiling-renderer/src/ui/tiling-view.ts",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export const TILING_DND_MIME = 'application/x-orbit-tiling-panel' const INDICATOR_CLS = 'orbit-tiling-drop-indicator' export type PanelDndController = DndController<string, DropZonePosition> export interface PanelDndOptions",
+        "export function createPanelDndController(options: PanelDndOptions): PanelDndController",
+        "export interface TilingPanelHost",
+        "export class TilingPanelRenderer",
+        "export const TILING_VIEW_TYPE = 'orbit-tiling-view' export interface TilingLayoutHost",
+        "export class TilingView extends ItemView implements TilingPanelHost"
+      ],
+      "test_command": "rtk pnpm --filter tiling-renderer test",
+      "parent": "plugins_tiling-renderer",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins_vault-renderer",
+      "name": "Plugins Vault Renderer",
+      "summary": "Подсистема `plugins/vault-renderer` с ключевыми точками входа: plugins/vault-renderer/package.json",
+      "l1_path": "subsystems/plugins_vault-renderer.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins_vault-renderer"
+      ],
+      "entrypoints": [
+        "plugins/vault-renderer/package.json"
+      ],
+      "key_files": [
+        "plugins/vault-renderer/CHANGELOG.md",
+        "plugins/vault-renderer/README.md",
+        "plugins/vault-renderer/manifest.json",
+        "plugins/vault-renderer/package.json",
+        "plugins/vault-renderer/tsconfig.json",
+        "plugins/vault-renderer/versions.json"
+      ],
+      "files": [
+        {
+          "path": "plugins/vault-renderer/CHANGELOG.md",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/README.md",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/manifest.json",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/vault-renderer/tsconfig.json",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/versions.json",
+          "is_entrypoint": false
+        }
+      ],
+      "parent": "plugins",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins_vault-renderer",
+      "name": "Vault Renderer",
+      "summary": "Подсистема `plugins/vault-renderer` с ключевыми точками входа: plugins/vault-renderer/package.json, plugins/vault-renderer/src/main.ts",
+      "l1_path": "subsystems/plugins_vault-renderer.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins_vault-renderer"
+      ],
+      "entrypoints": [
+        "plugins/vault-renderer/package.json",
+        "plugins/vault-renderer/src/main.ts"
+      ],
+      "key_files": [
+        "plugins/vault-renderer/CHANGELOG.md",
+        "plugins/vault-renderer/README.md",
+        "plugins/vault-renderer/manifest.json",
+        "plugins/vault-renderer/package.json",
+        "plugins/vault-renderer/src/adapters/canary-storage-adapter.ts",
+        "plugins/vault-renderer/src/adapters/community-plugins-adapter.ts",
+        "plugins/vault-renderer/src/adapters/dom-interaction-adapter.ts",
+        "plugins/vault-renderer/src/adapters/obsidian-platform-adapter.ts",
+        "plugins/vault-renderer/src/adapters/obsidian-plugin-adapter.ts",
+        "plugins/vault-renderer/src/adapters/obsidian-plugin-interceptor.ts",
+        "plugins/vault-renderer/src/adapters/obsidian-storage-adapter.ts",
+        "plugins/vault-renderer/src/main.ts",
+        "plugins/vault-renderer/src/styles.css",
+        "plugins/vault-renderer/tsconfig.json",
+        "plugins/vault-renderer/versions.json"
+      ],
+      "files": [
+        {
+          "path": "plugins/vault-renderer/CHANGELOG.md",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/README.md",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/manifest.json",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/package.json",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/vault-renderer/src/adapters/canary-storage-adapter.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/adapters/community-plugins-adapter.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/adapters/dom-interaction-adapter.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/adapters/obsidian-platform-adapter.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/adapters/obsidian-plugin-adapter.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/adapters/obsidian-plugin-interceptor.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/adapters/obsidian-storage-adapter.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/main.ts",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/vault-renderer/src/styles.css",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/tsconfig.json",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/versions.json",
+          "is_entrypoint": false
+        }
+      ],
+      "test_command": "rtk pnpm --filter vault-renderer test",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins_vault-renderer_core",
+      "name": "Vault Renderer Core",
+      "summary": "Модуль и компоненты директории `plugins/vault-renderer/src/core` (15 файлов)",
+      "l1_path": "subsystems/plugins_vault-renderer_core.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins_vault-renderer_core"
+      ],
+      "key_files": [
+        "plugins/vault-renderer/src/core/bootstrap-sync.test.ts",
+        "plugins/vault-renderer/src/core/bootstrap-sync.ts",
+        "plugins/vault-renderer/src/core/crash-canary.test.ts",
+        "plugins/vault-renderer/src/core/crash-canary.ts",
+        "plugins/vault-renderer/src/core/dag-scheduler.test.ts",
+        "plugins/vault-renderer/src/core/dag-scheduler.ts",
+        "plugins/vault-renderer/src/core/interaction-guard.test.ts",
+        "plugins/vault-renderer/src/core/interaction-guard.ts",
+        "plugins/vault-renderer/src/core/platform-matrix.test.ts",
+        "plugins/vault-renderer/src/core/platform-matrix.ts",
+        "plugins/vault-renderer/src/core/shadow-storage.test.ts",
+        "plugins/vault-renderer/src/core/shadow-storage.ts",
+        "plugins/vault-renderer/src/core/telemetry.test.ts",
+        "plugins/vault-renderer/src/core/telemetry.ts",
+        "plugins/vault-renderer/src/core/types.ts"
+      ],
+      "files": [
+        {
+          "path": "plugins/vault-renderer/src/core/bootstrap-sync.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/bootstrap-sync.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/crash-canary.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/crash-canary.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/dag-scheduler.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/dag-scheduler.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/interaction-guard.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/interaction-guard.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/platform-matrix.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/platform-matrix.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/shadow-storage.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/shadow-storage.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/telemetry.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/telemetry.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/types.ts",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export interface ComputeBootstrapParams",
+        "export function isBootstrapPhase(phase: StartupPhase): boolean",
+        "export function computeBootstrapPluginIds(params: ComputeBootstrapParams): readonly string[]",
+        "export function computeFullActivePluginIds(params: ComputeBootstrapParams): readonly string[]",
+        "export function isBootstrapInSync( onDiskPlugins: readonly string[], expectedBootstrap: readonly string[] ): boolean",
+        "export interface CanaryRecord",
+        "export interface CanaryEvaluation",
+        "export const CANARY_STORAGE_KEY = 'vault-renderer:crash-canary' export const DEFAULT_CANARY_THRESHOLD = 3 export const DEFAULT_CRASH_TIMEOUT_MS = 60000 // 60 seconds export function parseCanaryRecord(raw: unknown): CanaryRecord",
+        "export function evaluateCanaryOnStartup( previousRecord: CanaryRecord, now: number, threshold = DEFAULT_CANARY_THRESHOLD, timeoutMs = DEFAULT_CRASH_TIMEOUT_MS ): CanaryEvaluation",
+        "export function markCanarySuccess(now: number): CanaryRecord"
+      ],
+      "test_command": "rtk pnpm --filter vault-renderer test",
+      "parent": "plugins_vault-renderer",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins_vault-renderer_services",
+      "name": "Vault Renderer Services",
+      "summary": "Модуль и компоненты директории `plugins/vault-renderer/src/services` (4 файлов)",
+      "l1_path": "subsystems/plugins_vault-renderer_services.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins_vault-renderer_services"
+      ],
+      "key_files": [
+        "plugins/vault-renderer/src/services/bootstrap-sync-service.ts",
+        "plugins/vault-renderer/src/services/scheduler-service.ts",
+        "plugins/vault-renderer/src/services/shadow-storage-service.ts",
+        "plugins/vault-renderer/src/services/telemetry-service.ts"
+      ],
+      "files": [
+        {
+          "path": "plugins/vault-renderer/src/services/bootstrap-sync-service.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/services/scheduler-service.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/services/shadow-storage-service.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/services/telemetry-service.ts",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export class BootstrapSyncService",
+        "export class SchedulerService",
+        "export class ShadowStorageService",
+        "export class TelemetryService"
+      ],
+      "test_command": "rtk pnpm --filter vault-renderer test",
+      "parent": "plugins_vault-renderer",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins_vault-renderer_settings",
+      "name": "Vault Renderer Settings",
+      "summary": "Модуль и компоненты директории `plugins/vault-renderer/src/settings` (3 файлов)",
+      "l1_path": "subsystems/plugins_vault-renderer_settings.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins_vault-renderer_settings"
+      ],
+      "key_files": [
+        "plugins/vault-renderer/src/settings/settings-tab.ts",
+        "plugins/vault-renderer/src/settings/settings.test.ts",
+        "plugins/vault-renderer/src/settings/settings.ts"
+      ],
+      "files": [
+        {
+          "path": "plugins/vault-renderer/src/settings/settings-tab.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/settings/settings.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/settings/settings.ts",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export interface VaultRendererHost",
+        "export class VaultRendererSettingTab extends PluginSettingTab",
+        "export const DEFAULT_SETTINGS: VaultRendererSettings =",
+        "export function normalizeSettings( loaded: unknown, installedPluginIds: readonly string[], currentlyEnabledPluginIds?: ReadonlySet<string>, currentPlatform?: PlatformType ): VaultRendererSettings"
+      ],
+      "test_command": "rtk pnpm --filter vault-renderer test",
+      "parent": "plugins_vault-renderer",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins_vault-renderer_src",
+      "name": "Plugins Vault Renderer Src",
+      "summary": "Подсистема `plugins/vault-renderer/src` с ключевыми точками входа: plugins/vault-renderer/src/main.ts",
+      "l1_path": "subsystems/plugins_vault-renderer_src.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins_vault-renderer_src"
+      ],
+      "entrypoints": [
+        "plugins/vault-renderer/src/main.ts"
+      ],
+      "key_files": [
+        "plugins/vault-renderer/src/adapters/canary-storage-adapter.ts",
+        "plugins/vault-renderer/src/adapters/community-plugins-adapter.ts",
+        "plugins/vault-renderer/src/adapters/dom-interaction-adapter.ts",
+        "plugins/vault-renderer/src/adapters/obsidian-platform-adapter.ts",
+        "plugins/vault-renderer/src/adapters/obsidian-plugin-adapter.ts",
+        "plugins/vault-renderer/src/adapters/obsidian-plugin-interceptor.ts",
+        "plugins/vault-renderer/src/adapters/obsidian-storage-adapter.ts",
+        "plugins/vault-renderer/src/main.ts",
+        "plugins/vault-renderer/src/services/bootstrap-sync-service.ts",
+        "plugins/vault-renderer/src/services/scheduler-service.ts",
+        "plugins/vault-renderer/src/services/shadow-storage-service.ts",
+        "plugins/vault-renderer/src/services/telemetry-service.ts",
+        "plugins/vault-renderer/src/styles.css"
+      ],
+      "files": [
+        {
+          "path": "plugins/vault-renderer/src/adapters/canary-storage-adapter.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/adapters/community-plugins-adapter.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/adapters/dom-interaction-adapter.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/adapters/obsidian-platform-adapter.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/adapters/obsidian-plugin-adapter.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/adapters/obsidian-plugin-interceptor.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/adapters/obsidian-storage-adapter.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/main.ts",
+          "is_entrypoint": true
+        },
+        {
+          "path": "plugins/vault-renderer/src/services/bootstrap-sync-service.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/services/scheduler-service.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/services/shadow-storage-service.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/services/telemetry-service.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/styles.css",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export class CanaryStorageAdapter",
+        "export class CommunityPluginsAdapter",
+        "export class DomInteractionAdapter",
+        "export class ObsidianPlatformAdapter"
+      ],
+      "parent": "plugins_vault-renderer",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins_vault-renderer_src_core",
+      "name": "Plugins Vault Renderer Src Core",
+      "summary": "Модуль и компоненты директории `plugins/vault-renderer/src/core` (15 файлов)",
+      "l1_path": "subsystems/plugins_vault-renderer_src_core.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins_vault-renderer_src_core"
+      ],
+      "key_files": [
+        "plugins/vault-renderer/src/core/bootstrap-sync.test.ts",
+        "plugins/vault-renderer/src/core/bootstrap-sync.ts",
+        "plugins/vault-renderer/src/core/crash-canary.test.ts",
+        "plugins/vault-renderer/src/core/crash-canary.ts",
+        "plugins/vault-renderer/src/core/dag-scheduler.test.ts",
+        "plugins/vault-renderer/src/core/dag-scheduler.ts",
+        "plugins/vault-renderer/src/core/interaction-guard.test.ts",
+        "plugins/vault-renderer/src/core/interaction-guard.ts",
+        "plugins/vault-renderer/src/core/platform-matrix.test.ts",
+        "plugins/vault-renderer/src/core/platform-matrix.ts",
+        "plugins/vault-renderer/src/core/shadow-storage.test.ts",
+        "plugins/vault-renderer/src/core/shadow-storage.ts",
+        "plugins/vault-renderer/src/core/telemetry.test.ts",
+        "plugins/vault-renderer/src/core/telemetry.ts",
+        "plugins/vault-renderer/src/core/types.ts"
+      ],
+      "files": [
+        {
+          "path": "plugins/vault-renderer/src/core/bootstrap-sync.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/bootstrap-sync.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/crash-canary.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/crash-canary.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/dag-scheduler.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/dag-scheduler.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/interaction-guard.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/interaction-guard.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/platform-matrix.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/platform-matrix.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/shadow-storage.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/shadow-storage.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/telemetry.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/telemetry.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/core/types.ts",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export interface ComputeBootstrapParams",
+        "export function isBootstrapPhase(phase: StartupPhase): boolean",
+        "export function computeBootstrapPluginIds(params: ComputeBootstrapParams): readonly string[]",
+        "export function computeFullActivePluginIds(params: ComputeBootstrapParams): readonly string[]",
+        "export function isBootstrapInSync( onDiskPlugins: readonly string[], expectedBootstrap: readonly string[] ): boolean",
+        "export interface CanaryRecord",
+        "export interface CanaryEvaluation",
+        "export const CANARY_STORAGE_KEY = 'vault-renderer:crash-canary' export const DEFAULT_CANARY_THRESHOLD = 3 export const DEFAULT_CRASH_TIMEOUT_MS = 60000 // 60 seconds export function parseCanaryRecord(raw: unknown): CanaryRecord",
+        "export function evaluateCanaryOnStartup( previousRecord: CanaryRecord, now: number, threshold = DEFAULT_CANARY_THRESHOLD, timeoutMs = DEFAULT_CRASH_TIMEOUT_MS ): CanaryEvaluation",
+        "export function markCanarySuccess(now: number): CanaryRecord"
+      ],
+      "parent": "plugins_vault-renderer_src",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "plugins_vault-renderer_src_settings",
+      "name": "Plugins Vault Renderer Src Settings",
+      "summary": "Модуль и компоненты директории `plugins/vault-renderer/src/settings` (3 файлов)",
+      "l1_path": "subsystems/plugins_vault-renderer_src_settings.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "plugins_vault-renderer_src_settings"
+      ],
+      "key_files": [
+        "plugins/vault-renderer/src/settings/settings-tab.ts",
+        "plugins/vault-renderer/src/settings/settings.test.ts",
+        "plugins/vault-renderer/src/settings/settings.ts"
+      ],
+      "files": [
+        {
+          "path": "plugins/vault-renderer/src/settings/settings-tab.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/settings/settings.test.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "plugins/vault-renderer/src/settings/settings.ts",
+          "is_entrypoint": false
+        }
+      ],
+      "key_symbols": [
+        "export interface VaultRendererHost",
+        "export class VaultRendererSettingTab extends PluginSettingTab",
+        "export const DEFAULT_SETTINGS: VaultRendererSettings =",
+        "export function normalizeSettings( loaded: unknown, installedPluginIds: readonly string[], currentlyEnabledPluginIds?: ReadonlySet<string>, currentPlatform?: PlatformType ): VaultRendererSettings"
+      ],
+      "parent": "plugins_vault-renderer_src",
+      "summary_source": "heuristic"
+    },
+    {
+      "id": "scripts",
+      "name": "Scripts",
+      "summary": "Модуль и компоненты директории `scripts` (6 файлов)",
+      "l1_path": "subsystems/scripts.md",
+      "tags": [
+        "TypeScript / JavaScript (Node/Bun/Deno)",
+        "scripts"
+      ],
+      "key_files": [
+        "scripts/build.ts",
+        "scripts/deploy-downstream.ts",
+        "scripts/generate-ai-context.ts",
+        "scripts/link-vault.ts",
+        "scripts/merge-release-pr.ts",
+        "scripts/sync-versions.ts"
+      ],
+      "files": [
+        {
+          "path": "scripts/build.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "scripts/deploy-downstream.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "scripts/generate-ai-context.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "scripts/link-vault.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "scripts/merge-release-pr.ts",
+          "is_entrypoint": false
+        },
+        {
+          "path": "scripts/sync-versions.ts",
+          "is_entrypoint": false
+        }
+      ],
+      "summary_source": "heuristic"
+    }
+  ],
+  "core_rules": [
+    "Строгая типизация (`TypeScript strict: true`) обязательна, запрещен `any`.",
+    "Все зависимости фиксируются строго в lockfile (`pnpm-lock.yaml` / `bun.lock`).",
+    "Форматирование и линтинг через `rtk biome / rtk prettier` без отключения проверок."
+  ],
+  "generator": {
+    "version": "0.3.0",
+    "build": "9660354-dirty"
+  }
+}

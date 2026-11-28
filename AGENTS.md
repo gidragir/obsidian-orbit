@@ -215,3 +215,44 @@ Reading `.agents/knowledge/**` files directly via file-reading tools (`view_file
 - `plugins_tabs-renderer` (Tabs Renderer) — Subsystem `plugins/tabs-renderer` with key entry points: plugins/tabs-renderer/src/main.ts, plugins/tabs-renderer/package.json
 - `plugins_tiling-renderer` (Tiling Renderer) — Subsystem `plugins/tiling-renderer` with key entry points: plugins/tiling-renderer/src/main.ts, plugins/tiling-renderer/package.json
 - `plugins_vault-renderer` (Vault Renderer) — Subsystem `plugins/vault-renderer` with key entry points: plugins/vault-renderer/src/main.ts, plugins/vault-renderer/package.json
+
+
+## 🗺 Архитектурная карта и навигация (OpenViking L0-L2)
+
+Проект `obsidian-orbit` описан трехуровневой базой знаний context-init (L0-L2), которая лежит в `.context-init/knowledge/` и коммитится вместе с кодом. Людям можно читать её напрямую; агентам — предпочитать MCP/`pack` ниже: это компактнее и учитывает бюджет токенов. После структурных изменений запустите `context-init update` и закоммитьте изменения базы в том же PR.
+
+### ⚡ MCP-First Protocol (context-init)
+
+1. `context_get_subsystems` — карта подсистем проекта (L0).
+2. `context_get_subsystem(subsystem_id)` — компактная L1-карточка подсистемы.
+3. `context_pack(subsystem_id, compress=true)` — AST-сжатый код подсистемы.
+4. `context_check` — проверка архитектурного дрейфа перед сдачей задачи.
+
+Без доступа к MCP (субагенты, скрипты): `rtk context-init pack <subsystem_id> --compress` и `rtk context-init check --compact`.
+
+### 📦 Доступные подсистемы:
+- `packages_adapters` (Adapters) — Подсистема `packages/adapters` с ключевыми точками входа: packages/adapters/package.json, packages/adapters/src/index.ts
+- `packages_core` (Core) — Подсистема `packages/core` с ключевыми точками входа: packages/core/package.json, packages/core/src/index.ts
+- `packages_obsidian-utils` (Obsidian Utils) — Подсистема `packages/obsidian-utils` с ключевыми точками входа: packages/obsidian-utils/package.json, packages/obsidian-utils/src/index.ts
+- `packages_ports` (Ports) — Подсистема `packages/ports` с ключевыми точками входа: packages/ports/package.json, packages/ports/src/index.ts
+- `packages_tsconfig` (Tsconfig) — Подсистема `packages/tsconfig` с ключевыми точками входа: packages/tsconfig/package.json
+- `packages_types` (Types) — Подсистема `packages/types` с ключевыми точками входа: packages/types/package.json, packages/types/src/index.ts
+- `packages_ui` (Ui) — Подсистема `packages/ui` с ключевыми точками входа: packages/ui/package.json, packages/ui/src/index.ts
+- `plugins` (Plugins) — Подсистема `plugins` с ключевыми точками входа: plugins/html-renderer/package.json, plugins/html-renderer/src/main.ts, plugins/snippet-renderer/package.json, plugins/snippet-renderer/src/main.ts
+- `plugins_html-renderer` (Html Renderer) — Подсистема `plugins/html-renderer` с ключевыми точками входа: plugins/html-renderer/package.json, plugins/html-renderer/src/main.ts
+- `plugins_snippet-renderer` (Snippet Renderer) — Подсистема `plugins/snippet-renderer` с ключевыми точками входа: plugins/snippet-renderer/package.json, plugins/snippet-renderer/src/main.ts
+- `plugins_tabs-renderer` (Plugins Tabs Renderer) — Подсистема `plugins/tabs-renderer` с ключевыми точками входа: plugins/tabs-renderer/package.json, plugins/tabs-renderer/src/main.ts
+- `plugins_tabs-renderer` (Tabs Renderer) — Подсистема `plugins/tabs-renderer` с ключевыми точками входа: plugins/tabs-renderer/package.json, plugins/tabs-renderer/src/main.ts
+- `plugins_tiling-renderer` (Plugins Tiling Renderer) — Подсистема `plugins/tiling-renderer` с ключевыми точками входа: plugins/tiling-renderer/package.json
+- `plugins_tiling-renderer` (Tiling Renderer) — Подсистема `plugins/tiling-renderer` с ключевыми точками входа: plugins/tiling-renderer/package.json, plugins/tiling-renderer/src/main.ts
+- `plugins_tiling-renderer_src` (Plugins Tiling Renderer Src) — Подсистема `plugins/tiling-renderer/src` с ключевыми точками входа: plugins/tiling-renderer/src/main.ts
+- `plugins_tiling-renderer_ui` (Tiling Renderer Ui) — Модуль и компоненты директории `plugins/tiling-renderer/src/ui` (3 файлов)
+- `plugins_vault-renderer` (Plugins Vault Renderer) — Подсистема `plugins/vault-renderer` с ключевыми точками входа: plugins/vault-renderer/package.json
+- `plugins_vault-renderer` (Vault Renderer) — Подсистема `plugins/vault-renderer` с ключевыми точками входа: plugins/vault-renderer/package.json, plugins/vault-renderer/src/main.ts
+- `plugins_vault-renderer_core` (Vault Renderer Core) — Модуль и компоненты директории `plugins/vault-renderer/src/core` (15 файлов)
+- `plugins_vault-renderer_services` (Vault Renderer Services) — Модуль и компоненты директории `plugins/vault-renderer/src/services` (4 файлов)
+- `plugins_vault-renderer_settings` (Vault Renderer Settings) — Модуль и компоненты директории `plugins/vault-renderer/src/settings` (3 файлов)
+- `plugins_vault-renderer_src` (Plugins Vault Renderer Src) — Подсистема `plugins/vault-renderer/src` с ключевыми точками входа: plugins/vault-renderer/src/main.ts
+- `plugins_vault-renderer_src_core` (Plugins Vault Renderer Src Core) — Модуль и компоненты директории `plugins/vault-renderer/src/core` (15 файлов)
+- `plugins_vault-renderer_src_settings` (Plugins Vault Renderer Src Settings) — Модуль и компоненты директории `plugins/vault-renderer/src/settings` (3 файлов)
+- `scripts` (Scripts) — Модуль и компоненты директории `scripts` (6 файлов)
