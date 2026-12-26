@@ -52,6 +52,7 @@
       "!**/.vault",
       "!**/reference",
       "!**/.turbo",
+      "!**/.context-init",
       "!**/data.json"
     ]
   }
