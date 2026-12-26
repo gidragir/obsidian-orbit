@@ -22,6 +22,7 @@ plugins/**/data.json
 *.tsbuildinfo
 
 # AI Context, Snapshots & LLM Prompts
+/.context-init/
 *-context.md
 repomix-output.md
 repomix-output.txt

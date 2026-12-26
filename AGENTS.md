@@ -157,7 +157,7 @@ Operational skills can be invoked directly or triggered via Slash commands in th
 This repository contains a 3-tier OpenViking knowledge base in `.agents/knowledge/` and rules in `.agents/rules/project_context.md`.
 - **L0 (Mental Map):** Call `context_get_subsystems` via `call_mcp_tool`.
 - **L1 (Subsystems):** Call `context_get_subsystem` via `call_mcp_tool` before modifying module files.
-- **L2 (Code Reference & Drift):** Call `context_pack` and `context_check` via `call_mcp_tool`.
+- **L2 (Code Reference):** Call `context_pack` via `call_mcp_tool`.
 - **Direct File Access:** Strictly prohibited for `.agents/knowledge/**`. Use native `context-init` MCP tools.
 
 ## 🗺 Architectural map and navigation (OpenViking L0-L2)
@@ -181,11 +181,6 @@ Reading `.agents/knowledge/**` files directly via file-reading tools (`view_file
    Call `context_pack`:
    ```json
    {"ServerName": "context-init", "ToolName": "context_pack", "Arguments": {"subsystem_id": "<subsystem_id>", "compress": true}}
-   ```
-4. **Architectural drift check before handing in a task:**
-   Call `context_check`:
-   ```json
-   {"ServerName": "context-init", "ToolName": "context_check", "Arguments": {}}
    ```
 
 ### 📦 Available subsystems:
@@ -219,16 +214,15 @@ Reading `.agents/knowledge/**` files directly via file-reading tools (`view_file
 
 ## 🗺 Архитектурная карта и навигация (OpenViking L0-L2)
 
-Проект `obsidian-orbit` описан трехуровневой базой знаний context-init (L0-L2), которая лежит в `.context-init/knowledge/` и коммитится вместе с кодом. Людям можно читать её напрямую; агентам — предпочитать MCP/`pack` ниже: это компактнее и учитывает бюджет токенов. После структурных изменений запустите `context-init update` и закоммитьте изменения базы в том же PR.
+Проект `obsidian-orbit` описан трехуровневой базой знаний context-init (L0-L2), которая лежит в `.context-init/knowledge/`: строится локально хуком при старте сессии, в Git не хранится; перестроить — `rtk sync-knowledge`. Людям можно читать её напрямую; агентам — предпочитать MCP/`pack` ниже: это компактнее и учитывает бюджет токенов.
 
 ### ⚡ MCP-First Protocol (context-init)
 
 1. `context_get_subsystems` — карта подсистем проекта (L0).
 2. `context_get_subsystem(subsystem_id)` — компактная L1-карточка подсистемы.
 3. `context_pack(subsystem_id, compress=true)` — AST-сжатый код подсистемы.
-4. `context_check` — проверка архитектурного дрейфа перед сдачей задачи.
 
-Без доступа к MCP (субагенты, скрипты): `rtk context-init pack <subsystem_id> --compress` и `rtk context-init check --compact`.
+Без доступа к MCP (субагенты, скрипты): `rtk context-init pack <subsystem_id> --compress`.
 
 ### 📦 Доступные подсистемы:
 - `packages_adapters` (Adapters) — Подсистема `packages/adapters` с ключевыми точками входа: packages/adapters/package.json, packages/adapters/src/index.ts

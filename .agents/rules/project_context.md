@@ -25,12 +25,6 @@ When working in this project, AI agents MUST follow this progressive disclosure 
 - **Purpose:** AST-compressed interface snapshot (function bodies replaced by `⋮----`), providing code context without window bloat.
 - **Action:** Use when researching signatures or preparing implementation across module boundaries.
 
-### 4. Drift Verification & Sync — Before Task Completion
-- **Tool:** `context_check`
-- **Arguments:** `{}`
-- **Purpose:** Architectural drift detector. Validates knowledge base sync against files on disk.
-- **Action:** Run before finalizing any task. If `has_drift: true`, call `context_update`.
-
 ## ⚙️ Core Project Rules
 - Strict typing (TypeScript strict mode) is mandatory.
 - All dependencies are managed via `pnpm-workspace.yaml` / `package.json` (pnpm).
